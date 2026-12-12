@@ -1,77 +1,58 @@
-# Currency-Converter
+# Currency Converter
 
-¡Bienvenido a Currency-Converter!  
-Este proyecto es una aplicación de consola en Java que permite consultar tasas de cambio y convertir montos entre distintas monedas utilizando datos actualizados en tiempo real.
+**A console program that looks up exchange rates and converts amounts between currencies.** It asks
+ExchangeRate-API for live rates over Java's `HttpClient` and reads the JSON with Gson. Built for the Alura
+Latam programming challenge.
 
-## 🚀 Funcionalidades principales
+> A learning project, kept as I wrote it. The known issues below are left unfixed on purpose, as a record.
 
-- **Consulta de tasas de conversión actualizadas**  
-  Obtén el valor actualizado de más de 160 monedas distintas usando una API pública.
-- **Conversión entre distintas divisas**  
-  Calcula cuánto obtendrías al convertir un monto específico de una moneda a otra.
-- **Interfaz interactiva por consola**  
-  La aplicación guía al usuario con menús y preguntas para realizar las operaciones de manera sencilla.
+## How it works
 
-## 🖥️ ¿Cómo funciona?
+The menu offers three options:
 
-Al iniciar la aplicación, verás un menú con las siguientes opciones:
+1. **Every rate for one currency.** Type a code (`USD`, `EUR`, `COP`…) and it prints its rate against every
+   currency the API supports, more than 160.
+2. **Convert between two currencies.** Type the source and target codes, it prints the rate, then asks for
+   an amount and prints the result.
+3. **Exit.**
 
-1. **Consultar tasas de una divisa frente a todas las demás:**  
-   Ingresa el código de la moneda base (por ejemplo, USD, EUR, COP) y obtendrás una lista de tasas de cambio frente a todas las monedas soportadas.
+## Run it
 
-2. **Convertir un monto entre dos divisas:**  
-   Ingresa la moneda de origen y destino, introduce la cantidad a convertir, y la aplicación te mostrará el monto equivalente usando la tasa actual.
+A JDK 15 or newer (the menu uses a text block) and the Gson jar:
 
-3. **Salir:**  
-   Cierra la aplicación.
-
-## ⚙️ Tecnologías utilizadas
-
-- **Java** (consola)
-- **API pública [ExchangeRate-API](https://www.exchangerate-api.com/)** para obtener tasas de cambio en tiempo real
-- **Gson** para parsear las respuestas JSON
-
-## 📦 Estructura del proyecto
-
-```
-src/
-└── com/alura_challenge_2/
-    ├── main/
-    │   └── Main.java        // Lógica principal e interacción con el usuario
-    └── modulo/
-        ├── API.java        // Lógica para consumir la API de tasas de cambio
-        └── Dates.java      // Modelo para mapear datos de la API
+```bash
+git clone https://github.com/YmidOrtega/Currency-Converter.git
+cd Currency-Converter
+javac -cp gson.jar -d out src/com/alura_challenge_2/*/*.java
+java -cp gson.jar:out com.alura_challenge_2.main.Main
 ```
 
-## 🛠️ Ejecución
+It needs internet access: every option is one request to the API.
 
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/YmidOrtega/Currency-Converter.git
-   ```
-2. Compila el código:
-   ```bash
-   javac -cp ".:ruta/a/gson.jar" src/com/alura_challenge_2/main/Main.java
-   ```
-3. Ejecuta la aplicación:
-   ```bash
-   java -cp ".:ruta/a/gson.jar:src" com.alura_challenge_2.main.Main
-   ```
+## Known issues
 
-## 💡 Ejemplo de uso
+- **The API key is written in the code**, in `API.java`, in a public repository. A key belongs in an
+  environment variable.
+- **Option 1 also prints "Opción no válida".** After it runs, the `else` that belongs to option 2 catches it.
+- **The amount reuses the menu variable**, so it must be a whole number, and converting exactly 3 ends the
+  program.
+
+## Project layout
 
 ```
-¡Bienvenido a tu convertidor de divisas de confianza!
-1. Conocer el valor de las tasas de conversión de una divisa frente a todas los demás.
-2. Conocer el valor de cambio de una divisa frente a otra divisa.
-3. Salir
+src/com/alura_challenge_2/
+├── main/Main.java      Menu and conversion
+└── modulo/
+    ├── API.java        The request to ExchangeRate-API
+    └── Dates.java      The record the JSON maps to
 ```
-
-## 📝 Notas
-
-- Es necesario tener acceso a internet para consultar las tasas de cambio.
-- El proyecto puede ser extendido fácilmente para agregar nuevas funcionalidades, como guardar históricos de conversiones, soportar más idiomas, o agregar una interfaz gráfica.
 
 ---
 
-Desarrollado por [YmidOrtega](https://github.com/YmidOrtega).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/plate-dark.svg" />
+  <img src="docs/img/plate-light.svg" alt="Plate: Currency Converter, handbuilt by Ymid Ortega, Java, HttpClient, Gson, Alura Latam challenge, 2024. Serial: the request it sends to convert US dollars to Colombian pesos" width="880" />
+</picture>
+
+<sub>The serial is the request option 2 sends to convert US dollars to Colombian pesos, as `Main` builds it,
+with the key left out. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
