@@ -50,9 +50,10 @@ src/com/alura_challenge_2/
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/plate-dark.svg" />
-  <img src="docs/img/plate-light.svg" alt="Plate: Currency Converter, handbuilt by Ymid Ortega, Java, HttpClient, Gson, Alura Latam challenge, 2024. Serial: the request it sends to convert US dollars to Colombian pesos" width="880" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/seal-dark.svg" />
+  <img src="docs/img/seal-light.svg" alt="Seal: Currency Converter, handbuilt by Ymid, Java, HttpClient, Gson, Alura Latam challenge, 2024. Serial: the request it sends to convert US dollars to Colombian pesos" width="880" />
 </picture>
 
 <sub>The serial is the request option 2 sends to convert US dollars to Colombian pesos, as `Main` builds it,
-with the key left out. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
+with the key left out.
+Each tick of the ring is a character of it. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
