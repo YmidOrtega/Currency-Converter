@@ -4,5 +4,5 @@
   "name": "Currency Converter",
   "spec": "JAVA  ·  HTTPCLIENT  ·  GSON  ·  ALURA LATAM CHALLENGE  ·  2024",
   "serial_label": "SERIAL  ·  GET",
-  "serial": "v6.exchangerate-api.com/v6/<key>/pair/USD/COP"
+  "serial": "v6.exchangerate-api.com/v6/pair/USD/COP"
 }
