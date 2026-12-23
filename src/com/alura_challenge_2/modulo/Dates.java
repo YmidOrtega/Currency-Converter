@@ -1,6 +1,14 @@
 package com.alura_challenge_2.modulo;
 
-import java.util.ArrayList;
+import com.google.gson.annotations.SerializedName;
 
-public record Dates(String time_last_update_utc, String time_next_update_utc, double conversion_rate, Object conversion_rates) {
+import java.math.BigDecimal;
+import java.util.Map;
+
+public record Dates(
+        String result,
+        @SerializedName("error-type") String errorType,
+        @SerializedName("time_last_update_utc") String lastUpdate,
+        @SerializedName("conversion_rate") BigDecimal rate,
+        @SerializedName("conversion_rates") Map<String, BigDecimal> rates) {
 }
